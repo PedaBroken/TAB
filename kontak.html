@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Kontak - TAB</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style kontak.css" />
+  </head>
+  <body>
+    <a id="top"></a>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header container">
+      <div class="brand">
+        <img src="assets/Logo Otomotif Garis Hitam.png.png" alt="logo" style="width: 150px; height: auto" />
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="Profil.html">Profil</a>
+        <a href="progam.html">Program</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="guru.html">Guru</a>
+        <a href="alumni.html">Alumni</a>
+        <a href="kontak.html" class="active">Kontak</a>
+      </nav>
+    </header>
+
+    <main class="container page">
+      <section class="contact-section section">
+        <h1>Kontak Kami</h1>
+        <p class="lead">Silakan isi form berikut untuk menghubungi Jurusan Teknik Alat Berat. (Demo: semua keterangan lorem ipsum)</p>
+
+        <div class="grid">
+          <form class="contact-form" onsubmit="alert('Demo: form tidak terkirim'); return false;">
+            <label>
+              Nama
+              <input type="text" name="nama" required placeholder="Nama lengkap" />
+            </label>
+
+            <label>
+              Email
+              <input type="email" name="email" required placeholder="email@domain.com" />
+            </label>
+
+            <label>
+              Pesan
+              <textarea name="pesan" rows="6" required placeholder="Tulis pesan Anda..."></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Kirim (Demo)`</button>
+              <a href="index.html" class="btn btn-ghost">Kembali</a>
+            </div>
+          </form>
+
+          <div class="map-card">
+            <h2>Lokasi Sekolah</h2>
+            <!-- ganti src dengan embed Google Maps lokasi sekolah Anda -->
+            <div class="map-wrap">
+              <iframe
+                src="https://www.google.com/maps?q=SMK+Negeri+6+Malang,+Madyopuro,+Kedungkandang,+Malang,+Jawa+Timur+65139&output=embed"
+                width="600"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="address">
+              <h3>Alamat</h3>
+              <p>jln. Ki Ageng Gribig No. 28, Kota Malang, Jawa Timur</p>
+              <p>Telp: (0341) 722216</p>
+
+              <div class="socials">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Instagram">📸</a>
+                <a href="#" aria-label="YouTube">📺</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer global -->
+    <footer class="site-footer">
+      <div class="copyright">© 2025 XI TKJ2 Kelompok 6 | Jurusan Teknik Alat Berat K6</div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="backToTop" title="Kembali ke Atas">↑</button>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+      // Back to top smooth scroll
+      const backBtn = document.getElementById("backToTop");
+      backBtn.addEventListener("click", () => {
+        document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // show/hide back button on scroll
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) backBtn.classList.add("visible");
+        else backBtn.classList.remove("visible");
+      });
+    </script>
+  </body>
+</html>

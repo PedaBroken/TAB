@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <title>Program Keahlian - TAB</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style program.css" />
+  </head>
+  <body>
+    <header class="header container">
+      <div class="brand">
+        <img src="assets/Logo Otomotif Garis Hitam.png.png" alt="logo" style="width: 150px; height: auto" />
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="Profil.html">Profil</a>
+        <a href="progam.html">Program</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="guru.html">Guru</a>
+        <a href="alumni.html">Alumni</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </header>
+
+    <main class="pg-container">
+      <header class="pg-header">
+        <h1>Program Keahlian</h1>
+        <p class="lead">Daftar mata pelajaran kejuruan untuk setiap tingkat kelas.</p>
+      </header>
+
+      <section class="pg-controls">
+        <input id="search" type="search" placeholder="Cari mata pelajaran..." />
+      </section>
+
+      <!-- Tabel Mata Pelajaran -->
+      <section class="pg-table section">
+        <h2>Daftar Mata Pelajaran Kejuruan</h2>
+        <table id="subjects" class="interactive">
+          <thead>
+            <tr>
+              <th data-sort="string">Mata Pelajaran</th>
+              <th data-sort="bool">Kelas X</th>
+              <th data-sort="bool">Kelas XI</th>
+              <th data-sort="bool">Kelas XII</th>
+              <th>Jenis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dasar-dasar Mesin</td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td></td>
+              <td class="icon" title="Teori + Praktik">⚙️</td>
+            </tr>
+
+            <tr>
+              <td>Keselamatan Kerja</td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="icon" title="Teori">🛡️</td>
+            </tr>
+
+            <tr>
+              <td>Sistem Kelistrikan</td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="icon" title="Teori + Praktik">⚡</td>
+            </tr>
+
+            <tr>
+              <td>Sistem Hidrolik</td>
+              <td></td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="icon" title="Praktikum Intensif">💧</td>
+            </tr>
+
+            <tr>
+              <td>Bongkar Rakit Mesin</td>
+              <td></td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="icon" title="Praktikum + Project">🔧</td>
+            </tr>
+
+            <tr>
+              <td>Operasional Alat Berat</td>
+              <td></td>
+              <td class="tick">✓</td>
+              <td class="tick">✓</td>
+              <td class="icon" title="Praktikum">🚜</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Keterangan: tanda ✓ menandakan mata pelajaran diajarkan pada kelas tersebut.</p>
+      </section>
+
+      <!-- Section Kegiatan Praktikum -->
+      <section class="praktikum section">
+        <h2>Kegiatan Praktikum</h2>
+        <div class="praktikum-grid">
+          <article class="prak-card">
+            <div class="prak-img">
+              <img src="/assets/maintanence.jpg" alt="Praktikum Perawatan Mesin" />
+            </div>
+            <h3>Perawatan Mesin</h3>
+            <p>Sebagai kompetensi inti Teknik Alat Berat, Perawatan Mesin mencakup pemeliharaan, perbaikan, dan identifikasi kerusakan pada mesin diesel alat berat.</p>
+          </article>
+
+          <article class="prak-card">
+            <div class="prak-img">
+              <img src="/assets/prktk3.JPG" alt="Praktikum Hidrolik" />
+            </div>
+            <h3>Pengujian Hidrolik</h3>
+            <p>Pengujian Sistem Hidrolik adalah proses kritis untuk memastikan kinerja, daya angkat, dan kecepatan respons aktuator alat berat berada dalam batas normal, karena sistem ini bertanggung jawab atas semua gerakan kerja.</p>
+          </article>
+
+          <article class="prak-card">
+            <div class="prak-img">
+              <img src="/assets/bkn.jpg" alt="Praktikum Elektronika" />
+            </div>
+            <h3>Powertrain dan Undercarriage</h3>
+            <p>Powertrain merupakan sistem vital yang menghubungkan mesin ke undercarriage, berfungsi mentransfer dan mengatur torsi tenaga mesin ke roda atau track agar alat berat dapat bergerak.</p>
+          </article>
+        </div>
+      </section>
+      <footer class="ap-footer">© 2025 XI TKJ2 Kelompok 6 | Jurusan Teknik Alat Berat K6</footer>
+    </main>
+
+    <script>
+      // Filter fungsi
+      const table = document.getElementById("subjects");
+      const tbody = table.tBodies[0];
+      const rows = Array.from(tbody.rows);
+
+      document.getElementById("search").addEventListener("input", (e) => {
+        const q = e.target.value.toLowerCase();
+        rows.forEach((r) => {
+          const txt = r.cells[0].textContent.toLowerCase();
+          r.style.display = txt.includes(q) ? "" : "none";
+        });
+      });
+
+      // Sort on header click
+      table.querySelectorAll("th[data-sort]").forEach((th, idx) => {
+        th.style.cursor = "pointer";
+        th.addEventListener("click", () => {
+          const type = th.dataset.sort;
+          const sorted = rows.sort((a, b) => {
+            const va = a.cells[idx].textContent.trim();
+            const vb = b.cells[idx].textContent.trim();
+            if (type === "bool") return (vb ? 1 : 0) - (va ? 1 : 0);
+            return va.localeCompare(vb);
+          });
+          sorted.forEach((r) => tbody.appendChild(r));
+        });
+      });
+    </script>
+  </body>
+</html>
